@@ -30,7 +30,7 @@ Depois acesse:
 Use a URL do ambiente do usuário. Exemplos:
 
 ```text
-https://app.agendoc.com.br/cli
+https://agendoc-red.vercel.app/cli
 http://localhost:3000/cli
 ```
 

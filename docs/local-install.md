@@ -5,7 +5,7 @@ Este kit pode ser instalado no computador do usuário para que uma LLM leia os a
 ## Comando Rápido
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/gabrielMalonso/agendoc-agent-kit/main/install.sh | bash -s -- --app-url "https://app.agendoc.com.br"
+curl -fsSL https://raw.githubusercontent.com/gabrielMalonso/agendoc-agent-kit/main/install.sh | bash -s -- --app-url "https://agendoc-red.vercel.app"
 ```
 
 O script clona ou atualiza o repositório em:
@@ -26,7 +26,7 @@ Esse arquivo é o prompt inicial que o usuário deve colar na LLM/agente.
 
 ```bash
 install.sh --dir "$HOME/agendoc-agent-kit"
-install.sh --app-url "https://app.agendoc.com.br"
+install.sh --app-url "https://agendoc-red.vercel.app"
 install.sh --no-copy
 install.sh --help
 ```

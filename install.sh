@@ -3,7 +3,7 @@ set -euo pipefail
 
 REPO_URL="${AGENDOC_AGENT_KIT_REPO_URL:-https://github.com/gabrielMalonso/agendoc-agent-kit.git}"
 INSTALL_DIR="${AGENDOC_AGENT_KIT_DIR:-$HOME/.agendoc-agent-kit}"
-APP_URL="${AGENDOC_APP_URL:-https://app.agendoc.com.br}"
+APP_URL="${AGENDOC_APP_URL:-https://agendoc-red.vercel.app}"
 COPY_TO_CLIPBOARD=1
 
 usage() {
@@ -15,12 +15,12 @@ Uso:
 
 Opções:
   --dir CAMINHO     Diretório local do kit. Padrão: ~/.agendoc-agent-kit
-  --app-url URL     URL do AgenDoc que o agente deve abrir. Padrão: https://app.agendoc.com.br
+  --app-url URL     URL do AgenDoc que o agente deve abrir. Padrão: https://agendoc-red.vercel.app
   --no-copy         Não copiar o prompt final para a área de transferência
   --help            Mostra esta ajuda
 
 Exemplo remoto:
-  curl -fsSL https://raw.githubusercontent.com/gabrielMalonso/agendoc-agent-kit/main/install.sh | bash -s -- --app-url "https://app.agendoc.com.br"
+  curl -fsSL https://raw.githubusercontent.com/gabrielMalonso/agendoc-agent-kit/main/install.sh | bash -s -- --app-url "https://agendoc-red.vercel.app"
 USAGE
 }
 
