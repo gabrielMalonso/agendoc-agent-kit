@@ -12,6 +12,31 @@ Este repositório não contém segredos, tokens, dados de pacientes, URLs privad
 
 ## Como Usar
 
+### Instalação Local Rápida
+
+Rode este comando no terminal do computador onde o agente de IA será usado:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/gabrielMalonso/agendoc-agent-kit/main/install.sh | bash -s -- --app-url "https://app.agendoc.com.br"
+```
+
+O instalador:
+
+- clona ou atualiza este repositório em `~/.agendoc-agent-kit`;
+- gera `setup-prompt.local.md` com a URL do AgenDoc;
+- tenta copiar o prompt para a área de transferência;
+- não pede token, API key, senha ou qualquer segredo.
+
+Depois, cole o prompt gerado na sua LLM/agente. A própria LLM deve ler o kit local, orientar o login do usuário no AgenDoc e validar a Web CLI com `auth status` e `system health`.
+
+Para escolher outro diretório ou outra URL:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/gabrielMalonso/agendoc-agent-kit/main/install.sh | bash -s -- --dir "$HOME/agendoc-agent-kit" --app-url "https://app.agendoc.com.br"
+```
+
+### Prompt Manual
+
 Cole este prompt inicial na LLM/agente:
 
 ```text
@@ -39,6 +64,7 @@ Após o setup, aguarde a tarefa do usuário.
 | `AGENTS.md` | Instruções principais para agentes de IA |
 | `CLAUDE.md` | Symlink para `AGENTS.md`, para clientes que procuram esse nome |
 | `docs/runbook.md` | Setup, login, validação e fluxo operacional |
+| `docs/local-install.md` | Instalação local do kit por terminal |
 | `docs/commands.md` | Referência de comandos da Web CLI |
 | `docs/security.md` | Regras de segurança e privacidade |
 | `docs/json-input.md` | Como usar `--json @input` |
