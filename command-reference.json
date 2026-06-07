@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "agendoc-agent-kit.v1",
+  "webCliPath": "/cli",
+  "commands": [
+    {
+      "command": "auth status",
+      "mode": "auth",
+      "description": "Valida a sessão atual do usuário no backend."
+    },
+    {
+      "command": "system health",
+      "mode": "read",
+      "description": "Verifica saúde operacional da clínica ativa."
+    },
+    {
+      "command": "patients search --query \"...\" --limit 10",
+      "mode": "read",
+      "description": "Busca pacientes por texto."
+    },
+    {
+      "command": "patients get --patient-id \"...\"",
+      "mode": "read",
+      "description": "Carrega detalhe de paciente."
+    },
+    {
+      "command": "patients activity --patient-id \"...\"",
+      "mode": "read",
+      "description": "Carrega atividade permitida do paciente."
+    },
+    {
+      "command": "patients plan-create --json @input",
+      "mode": "plan",
+      "description": "Planeja criação de paciente usando o painel JSON."
+    },
+    {
+      "command": "patients create --json @input",
+      "mode": "write",
+      "description": "Cria paciente usando o painel JSON."
+    },
+    {
+      "command": "agenda day --date YYYY-MM-DD",
+      "mode": "read",
+      "description": "Carrega agenda diária."
+    },
+    {
+      "command": "agenda range --from YYYY-MM-DD --to YYYY-MM-DD",
+      "mode": "read",
+      "description": "Carrega intervalo de agenda."
+    },
+    {
+      "command": "agenda plan-create --json @input",
+      "mode": "plan",
+      "description": "Planeja criação de agendamento."
+    },
+    {
+      "command": "agenda create --json @input",
+      "mode": "write",
+      "description": "Cria agendamento."
+    },
+    {
+      "command": "agenda verify --appointment-id \"...\" --date YYYY-MM-DD --patient-id \"...\"",
+      "mode": "verify",
+      "description": "Verifica agendamento após escrita."
+    },
+    {
+      "command": "settings snapshot",
+      "mode": "read",
+      "description": "Carrega snapshot de configurações operacionais."
+    }
+  ],
+  "forbiddenOptions": ["clinicId", "clinic-id"],
+  "unsupported": ["payments"]
+}

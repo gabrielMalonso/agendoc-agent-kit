@@ -1,0 +1,20 @@
+{
+  "patient": {
+    "patientId": "patient-id"
+  },
+  "appointment": {
+    "professionalMembershipId": "membership-id",
+    "date": "2026-06-08",
+    "time": "09:30",
+    "durationMinutes": 30,
+    "roomResolution": "auto"
+  },
+  "record": {
+    "enabled": true,
+    "content": "Resumo operacional"
+  },
+  "communication": {
+    "templateId": "template-id",
+    "context": "appointment"
+  }
+}

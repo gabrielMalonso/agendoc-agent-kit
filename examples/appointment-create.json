@@ -1,0 +1,8 @@
+{
+  "patientId": "patient-id",
+  "professionalMembershipId": "membership-id",
+  "date": "2026-06-08",
+  "time": "09:30",
+  "durationMinutes": 30,
+  "roomResolution": "auto"
+}
