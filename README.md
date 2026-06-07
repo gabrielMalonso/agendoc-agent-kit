@@ -99,7 +99,7 @@ ChatGPT
 - Não fornece token.
 - Não pede API key.
 - Não armazena credencial.
-- Não permite escolher `clinicId`.
+- Não permite escolher `clinicId`, `tenantId` ou variantes.
 - Não entrega token Convex ao ChatGPT.
 - Não substitui as permissões do usuário no AgenDoc.
 - Não implementa pagamentos.

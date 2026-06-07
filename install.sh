@@ -125,8 +125,9 @@ Depois faça o setup operacional:
 Regras obrigatórias:
 
 - Nunca peça token, API key ou segredo.
-- Nunca envie clinicId, clinic-id ou qualquer identificador manual de clínica.
+- Nunca envie clinicId, clinic_id, clinic-id, tenantId, tenant_id, tenant-id ou qualquer identificador manual de clínica.
 - Antes de escrita clínica, leia o estado atual e confirme a intenção do usuário em linguagem natural.
+- Toda escrita no Web CLI exige --confirm e --reason "motivo operacional".
 - Para comandos com JSON, use --json @input e preencha o painel JSON da Web CLI.
 - Pagamentos estão fora de escopo. Se aparecer payments_unsupported, pare e explique.
 

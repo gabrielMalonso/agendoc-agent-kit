@@ -50,7 +50,7 @@ O ChatGPT nunca recebe token Convex. Ele recebe um token opaco do gateway AgenDo
 
 ## Regras
 
-- Nunca envie `clinicId`, `clinic_id`, `clinic-id`, `tenantId` ou `tenant_id`.
+- Nunca envie `clinicId`, `clinic_id`, `clinic-id`, `tenantId`, `tenant_id` ou `tenant-id`.
 - Escrita critica deve seguir `plan -> confirm -> write -> verify`.
 - Use `Idempotency-Key` em retries de escrita.
 - Se o gateway pedir confirmacao de clinica, confirme pelo nome da clinica exibido por `auth_status`.

@@ -6,7 +6,7 @@ O AgenDoc expõe uma Web CLI em `/cli`. Essa CLI não é para o usuário digitar
 
 ## Regra Principal
 
-Nunca peça token, API key ou segredo. Nunca envie `clinicId`, `clinic-id` ou qualquer identificador de tenant manual.
+Nunca peça token, API key ou segredo. Nunca envie `clinicId`, `clinic_id`, `clinic-id`, `tenantId`, `tenant_id`, `tenant-id` ou qualquer identificador de tenant manual.
 
 O servidor do AgenDoc resolve a clínica correta usando:
 
@@ -50,13 +50,14 @@ Depois de escrita crítica de agenda, rode `agenda verify`.
 
 ## Regras de Segurança
 
-- Nunca envie `clinicId`.
+- Nunca envie `clinicId`, `clinic_id`, `clinic-id`, `tenantId`, `tenant_id` ou `tenant-id`.
 - Nunca invente IDs. Busque primeiro.
 - Nunca use dados de outro paciente como base para operação.
 - Nunca faça escrita se o usuário ainda não confirmou a intenção em linguagem natural.
+- Nunca faça escrita sem `--confirm` e `--reason "motivo operacional"`.
 - Nunca registre pagamento: o módulo de pagamentos ainda não está implementado.
 - Se a CLI responder `payments_unsupported`, pare e explique.
-- Saída sanitizada é o padrão; use `--raw` só se o usuário pedir diagnóstico explícito.
+- Saída sanitizada é o padrão. O Web CLI rejeita `--raw`.
 
 ## Comandos de Saúde
 
@@ -85,7 +86,7 @@ settings availability
 
 ## Escrita
 
-No Web CLI, comandos de escrita usam a sessão do usuário. Mesmo assim, você deve tratar escrita como operação clínica sensível.
+No Web CLI, comandos de escrita usam a sessão do usuário e exigem `--confirm` e `--reason`. Mesmo assim, você deve tratar escrita como operação clínica sensível.
 
 Use plano antes quando houver dúvida:
 
@@ -96,7 +97,7 @@ agenda plan-reschedule --appointment-id "..." --date YYYY-MM-DD --time HH:mm
 schedule plan --json @input
 ```
 
-Depois execute apenas quando o usuário tiver pedido claramente.
+Depois execute apenas quando o usuário tiver pedido claramente e inclua `--confirm --reason "..."` no comando.
 
 ## Resposta ao Usuário
 

@@ -2,7 +2,7 @@
 
 ## Regra de Ouro
 
-Nunca envie `clinicId`, `clinic-id` ou qualquer identificador de tenant manual.
+Nunca envie `clinicId`, `clinic_id`, `clinic-id`, `tenantId`, `tenant_id`, `tenant-id` ou qualquer identificador de tenant manual.
 
 O AgenDoc é multi-tenant. O backend resolve a clínica correta pela sessão do usuário e pela membership ativa.
 
@@ -27,7 +27,7 @@ Trate todos os dados de paciente como sensíveis.
 - Não copie payload bruto para fora se não for necessário.
 - Não exponha CPF, telefone, e-mail ou conteúdo clínico em resumo final sem motivo.
 - Use a saída sanitizada padrão.
-- `--raw` só com pedido explícito do usuário para diagnóstico.
+- O Web CLI rejeita `--raw`; não tente desativar a sanitização no navegador.
 
 ## Escritas
 
@@ -36,8 +36,9 @@ Antes de escrever:
 1. Entenda a intenção do usuário.
 2. Leia o estado atual.
 3. Use comando `plan-*` quando houver ambiguidade.
-4. Execute somente a operação pedida.
-5. Verifique resultado quando for agenda.
+4. Inclua `--confirm` e `--reason "motivo operacional"` no comando de escrita.
+5. Execute somente a operação pedida.
+6. Verifique resultado quando for agenda.
 
 ## Pagamentos
 

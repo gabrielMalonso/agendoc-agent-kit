@@ -28,6 +28,16 @@ A resposta segue este formato:
 - `write`
 - `verify`
 
+## Escritas
+
+Todo comando `write` no Web CLI exige confirmação explícita:
+
+```text
+--confirm --reason "motivo operacional"
+```
+
+Sem esses argumentos, a CLI retorna `write_guard_failed`.
+
 ## Autenticação e Sistema
 
 ### `auth status`
@@ -89,7 +99,7 @@ patients plan-create --json @input
 Cria paciente.
 
 ```text
-patients create --json @input
+patients create --json @input --confirm --reason "cadastro solicitado"
 ```
 
 ### `patients update`
@@ -97,7 +107,7 @@ patients create --json @input
 Atualiza base do paciente.
 
 ```text
-patients update --patient-id "..." --json @input
+patients update --patient-id "..." --json @input --confirm --reason "correcao cadastral"
 ```
 
 ### `patients archive`
@@ -105,7 +115,7 @@ patients update --patient-id "..." --json @input
 Arquiva paciente.
 
 ```text
-patients archive --patient-id "..."
+patients archive --patient-id "..." --confirm --reason "cadastro duplicado"
 ```
 
 ## Prontuário Operacional
@@ -123,7 +133,7 @@ records list --patient-id "..."
 Cria registro textual.
 
 ```text
-records create --patient-id "..." --text "Resumo operacional"
+records create --patient-id "..." --text "Resumo operacional" --confirm --reason "registro solicitado"
 ```
 
 ### `records update`
@@ -131,7 +141,7 @@ records create --patient-id "..." --text "Resumo operacional"
 Atualiza registro textual.
 
 ```text
-records update --patient-id "..." --record-id "..." --text "Resumo atualizado"
+records update --patient-id "..." --record-id "..." --text "Resumo atualizado" --confirm --reason "correcao de registro"
 ```
 
 ## Agenda
@@ -181,7 +191,7 @@ agenda plan-create --json @input
 Cria agendamento.
 
 ```text
-agenda create --json @input
+agenda create --json @input --confirm --reason "solicitado pelo paciente"
 ```
 
 ### `agenda plan-reschedule`
@@ -197,7 +207,7 @@ agenda plan-reschedule --appointment-id "..." --date YYYY-MM-DD --time HH:mm
 Executa remarcação.
 
 ```text
-agenda reschedule --appointment-id "..." --date YYYY-MM-DD --time HH:mm
+agenda reschedule --appointment-id "..." --date YYYY-MM-DD --time HH:mm --confirm --reason "remarcacao solicitada"
 ```
 
 ### `agenda status`
@@ -205,7 +215,7 @@ agenda reschedule --appointment-id "..." --date YYYY-MM-DD --time HH:mm
 Altera status do agendamento.
 
 ```text
-agenda status --appointment-id "..." --to confirmed
+agenda status --appointment-id "..." --to confirmed --confirm --reason "paciente confirmou"
 ```
 
 Status comuns:
@@ -224,7 +234,7 @@ Status comuns:
 Cancela agendamento.
 
 ```text
-agenda cancel --appointment-id "..."
+agenda cancel --appointment-id "..." --confirm --reason "paciente cancelou"
 ```
 
 ### `agenda verify`
@@ -278,7 +288,7 @@ schedule plan --json @input
 Executa fluxo composto: paciente opcional, agendamento, registro opcional, verificação e comunicação.
 
 ```text
-schedule run --json @input
+schedule run --json @input --confirm --reason "fluxo validado"
 ```
 
 Se o payload pedir pagamento, o fluxo deve parar com `payments_unsupported`.

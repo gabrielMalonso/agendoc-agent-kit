@@ -82,6 +82,12 @@ Exemplos de pedidos naturais:
 
 Traduza o pedido para comandos da Web CLI.
 
+Para escrita, confirme a intenção do usuário em linguagem natural e inclua:
+
+```text
+--confirm --reason "motivo operacional"
+```
+
 ## 6. Encerrar
 
 Ao final, explique:

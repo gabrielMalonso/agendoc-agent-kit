@@ -33,7 +33,7 @@
       "description": "Planeja criação de paciente usando o painel JSON."
     },
     {
-      "command": "patients create --json @input",
+      "command": "patients create --json @input --confirm --reason \"cadastro solicitado\"",
       "mode": "write",
       "description": "Cria paciente usando o painel JSON."
     },
@@ -53,7 +53,7 @@
       "description": "Planeja criação de agendamento."
     },
     {
-      "command": "agenda create --json @input",
+      "command": "agenda create --json @input --confirm --reason \"solicitado pelo paciente\"",
       "mode": "write",
       "description": "Cria agendamento."
     },
@@ -68,6 +68,15 @@
       "description": "Carrega snapshot de configurações operacionais."
     }
   ],
-  "forbiddenOptions": ["clinicId", "clinic-id"],
+  "writeRequires": ["--confirm", "--reason"],
+  "forbiddenOptions": [
+    "clinicId",
+    "clinic_id",
+    "clinic-id",
+    "tenantId",
+    "tenant_id",
+    "tenant-id"
+  ],
+  "webUnsupportedOptions": ["--raw"],
   "unsupported": ["payments"]
 }
